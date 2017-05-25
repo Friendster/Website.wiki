@@ -1,6 +1,6 @@
 # Introduction  
 
-This report documents the development of the semester assignment given during Web Security course of the Software Development program at KEA. 
+This wiki documents the development of the semester assignment given during Web Security course of the Software Development program at KEA. 
 
 The student group is formed by Boris Ganev, Cristiana Man and Eliise Seling was tasked with the creation of a secure web application using the design principles learned during the lectures. 
 
