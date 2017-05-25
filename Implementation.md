@@ -37,13 +37,7 @@ Below we can see the token being set from our Session Manager in a hidden field:
 Then when we receive the request in the login, we verify that the token sent by the from matches the one in the user session:
 
     if (isset($_POST["login"]) && $_POST["token"] == $session->get(Session::TOKEN))
-<pre>
-<code>line 1</code>
-<code>line 2</code>
-<code>line 3</code>
-<code>line 4</code>
-<code>line 5</code>
-</pre>
+
 ## Register 
 
 Before users can be added to the database, we make sure that the user input data meets the requirements we have set for creation. Since this process is similar to the one presented in the login, this section will present in more depth validation and password hashing.
