@@ -91,7 +91,7 @@ To further secure the application from threats such as the man-in-the-middle att
 
 Another benefit of HTTPS is a digital certificate issued by a trusted authority. This allows the user to verify the identity of the application server. Unfortunately, this effect was negated due to the lack of verification of our SSL Certificate.
 
-*6.4 Figure A* illustrates how redirecting to HTTPS is implemented in .htaccess.
+*Figure A* illustrates how redirecting to HTTPS is implemented in .htaccess.
 
 
     RewriteEngine On
@@ -113,32 +113,35 @@ In addition to using .htaccess to redirect to HTTPS, we also use it to redirect 
     RewriteCond %{REQUEST_URI} !.*\.js$ [NC]
     RewriteRule .* public/index.php
 
-_6.5 Figure A: .htaccess - Redirection to public/index.php_
+_Figure A: .htaccess - Redirection to public/index.php_
 
-*6.5 Figure B*: shows a snippet from .htaccess that prohibits PHP execution.
+*Figure B*: shows a snippet from .htaccess that prohibits PHP execution.
 
-![image alt text](image_14.png)
+    SetHandler none
+    SetHandler default-handler
+    Options -ExecCGI
+    php_flag engine off
 
-6.5 Figure B: .htaccess - Deny PHP execution
+_Figure B: .htaccess - Deny PHP execution_
 
 ## Apache configuration 
 
 By doing penetration testing, we discovered a few minor issues relating to information we were sharing publicly. We fixed it using Apache. 
 
- > nano etc/apache2/apache.conf
+`nano etc/apache2/apache.conf`
 
 One issue was the enabled directory indexing which made our folders visible to anyone accessing our server. We solved this problem by deleting the Indexes option from apache.conf in the <Directory /var/www/> section.
 
 We also reduced the server information displayed in request headers by editing the following lines:
 
-ServerTokens Prod
+> ServerTokens Prod
 
-ServerSignature Off
+> ServerSignature Off
 
 Finally, we removed icons/README from website by running the command:
 
- > a2dismod alias
+`a2dismod alias`
 
 Once all changes were made we restarted apache:
 
- > service apache2 restart
+`service apache2 restart`
