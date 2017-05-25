@@ -12,15 +12,10 @@ SQL Injection (SQLi) refers to an injection attack where an attacker can execute
 
 An example of testing the penetration of our login is shown in *7.1 Figure A *where if this successfully executed would result in a SQL statement of:
 
-<table>
-  <tr>
-    <td>SELECT * FROM users WHERE name='' or '1'='1' and password='' or '1'='1</td>
-  </tr>
-</table>
-
+    SELECT * FROM users WHERE name='' or '1'='1' and password='' or '1'='1
 
 And would result in returning a list of all users and password. 
-Protecting against SQLi is done by using prepared statements of which more information can be found under [Implementation -> Prepared statements](#Implementation).
+Protecting against SQLi is done by using prepared statements of which more information can be found under [Implementation -> Prepared statements](https://github.com/Friendster/Website/wiki/Implementation).
 
 ![image alt text](image_15.png)
 
@@ -42,7 +37,7 @@ Below can be seen the body of a CSRF attack used with Postman:
 
 7.3 Figure A: CSRF Attempt
 
-Not only have we ourselves tried to penetrate our defense ourselves, we’ve also had another group try to unsuccessfully perform this attack as well. CSRF can be protected against by using unique IDs in forms. More information about unique IDs can be found under: [Implementation -> CSRF Tokens](#Implemention)
+Not only have we ourselves tried to penetrate our defense ourselves, we’ve also had another group try to unsuccessfully perform this attack as well. CSRF can be protected against by using unique IDs in forms. More information about unique IDs can be found under: [Implementation -> CSRF Tokens](https://github.com/Friendster/Website/wiki/)
 
 ## Testing tools
 
@@ -57,7 +52,7 @@ Nikto was simple to use and setup, but didn’t find anything other than a few m
 
 
 
-Thanks to Nikto we configured Apache to hide the OS information, file directories and icon directory.  For how that was done, please see [Server Setup](#Server-Setup).
+Thanks to Nikto we configured Apache to hide the OS information, file directories and icon directory.  For how that was done, please see [Server Setup](https://github.com/Friendster/Website/wiki/Server-Setup).
 For the full before and after of Nikto scans, please refer to below under: [Nikto scans](#NiktoScans).
 
 While Detectify gave more details with each scan, it was also prone to false positives, such as SQL injection warning when prepared statements are used or CSFR warnings while using recaptcha. 
