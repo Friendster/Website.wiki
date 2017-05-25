@@ -50,14 +50,11 @@ To conduct more advanced site-wide testing, we used two tools: Nikto and Detecti
 
 Nikto was simple to use and setup, but didn’t find anything other than a few minor issues thanks to our stellar setup, it did highlight a few things we had forgotten:
 
-<table>
-  <tr>
-    <td>+ Server: Apache/2.4.18 (Ubuntu)
-+ OSVDB-3233: /icons/README: Apache default file found.
-+ Server leaks inodes via ETags, header found with file /icons/README, fields: 0x13f4 0x438c034968a80
-+ Apache/2.4.18 appears to be outdated (current is at least Apache/2.4.25). Apache 2.2.31 is also current for the 2.x branch.</td>
-  </tr>
-</table>
+    + Server: Apache/2.4.18 (Ubuntu)
+    + OSVDB-3233: /icons/README: Apache default file found.
+    + Server leaks inodes via ETags, header found with file /icons/README, fields: 0x13f4 0x438c034968a80
+    + Apache/2.4.18 appears to be outdated (current is at least Apache/2.4.25). Apache 2.2.31 is also current for the 2.x branch.
+
 
 
 Thanks to Nikto we configured Apache to hide the OS information, file directories and icon directory.  For how that was done, please see [Server Setup](#Server-Setup).
@@ -71,15 +68,15 @@ Thanks to Detectify we implemented an attentional layer of protection to our log
 
 **First time running Nikto:**
 
-dev@Group02:/var/www/nikto$ perl program/nikto.pl -host <URL>
+dev@Group02:/var/www/nikto$ perl program/nikto.pl -host {url}
 
 - Nikto v2.1.6
 
 ---------------------------------------------------------------------------
 
-+ Target IP:          <URL>
++ Target IP:          {url}
 
-+ Target Hostname:    <URL>
++ Target Hostname:    {url}
 
 + Target Port:        80
 
@@ -95,7 +92,7 @@ dev@Group02:/var/www/nikto$ perl program/nikto.pl -host <URL>
 
 + The X-Content-Type-Options header is not set. This could allow the user agent to render the content of the site in a different fashion to the MIME type
 
-+ Root page / redirects to: https://<URL>/
++ Root page / redirects to: https://{url}/
 
 + No CGI Directories found (use '-C all' to force check all possible dirs)
 
@@ -115,15 +112,15 @@ dev@Group02:/var/www/nikto$ perl program/nikto.pl -host <URL>
 
 **Nikto scan after full implementation:**
 
-root@Group02:/var/www/nikto# perl program/nikto.pl -h <URL>
+root@Group02:/var/www/nikto# perl program/nikto.pl -h {url}
 
 - Nikto v2.1.6
 
 ---------------------------------------------------------------------------
 
-+ Target IP:          <URL>
++ Target IP:          {url}
 
-+ Target Hostname:    <URL>
++ Target Hostname:    {url}
 
 + Target Port:        80
 
@@ -139,7 +136,7 @@ root@Group02:/var/www/nikto# perl program/nikto.pl -h <URL>
 
 + The X-Content-Type-Options header is not set. This could allow the user agent to render the content of the site in a different fashion to the MIME type
 
-+ Root page / redirects to: https://<URL>/
++ Root page / redirects to: https://{url}/
 
 + No CGI Directories found (use '-C all' to force check all possible dirs)
 
