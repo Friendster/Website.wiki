@@ -20,7 +20,7 @@ An example of testing the penetration of our login is shown in *7.1 Figure A *wh
 
 
 And would result in returning a list of all users and password. 
-Protecting against SQLi is done by using prepared statements of which more information can be found under [5.4.1 Prepared statements](#heading=h.jsx18a8vffyu).
+Protecting against SQLi is done by using prepared statements of which more information can be found under [Implementation -> Prepared statements](#Implementation).
 
 ![image alt text](image_15.png)
 
@@ -42,7 +42,7 @@ Below can be seen the body of a CSRF attack used with Postman:
 
 7.3 Figure A: CSRF Attempt
 
-Not only have we ourselves tried to penetrate our defense ourselves, we’ve also had another group try to unsuccessfully perform this attack as well. CSRF can be protected against by using unique IDs in forms. More information about unique IDs can be found under: [5.1.3 CSRF Tokens](#heading=h.9b7bpfpv9cdo)
+Not only have we ourselves tried to penetrate our defense ourselves, we’ve also had another group try to unsuccessfully perform this attack as well. CSRF can be protected against by using unique IDs in forms. More information about unique IDs can be found under: [Implementation -> CSRF Tokens](#Implemention)
 
 ## Testing tools
 
@@ -60,9 +60,93 @@ Nikto was simple to use and setup, but didn’t find anything other than a few m
 </table>
 
 
-Thanks to Nikto we configured Apache to hide the OS information, file directories and icon directory.  For how that was done, please see [6.6 Apache Configurations](#heading=h.eubbz3i0i8yb).
-For the full before and after of Nikto scans, please refer to the Appendix under: [10.4 Nikto first and last scans](#heading=h.edtp68aa6t3).
+Thanks to Nikto we configured Apache to hide the OS information, file directories and icon directory.  For how that was done, please see [Server Setup](#Server-Setup).
+For the full before and after of Nikto scans, please refer to below under: [Nikto scans](#NiktoScans).
 
 While Detectify gave more details with each scan, it was also prone to false positives, such as SQL injection warning when prepared statements are used or CSFR warnings while using recaptcha. 
 
-Thanks to Detectify we implemented an attentional layer of protection to our login form using CSRF token, in order to be extra sure that our security cannot be penetrated.  In the Appendix we’ve also included the first and last scans performed with Detectify under: [10.5 Detectify first and last scans](#heading=h.l78reutiaqes).
+Thanks to Detectify we implemented an attentional layer of protection to our login form using CSRF token, in order to be extra sure that our security cannot be penetrated. 
+
+### Nikto scans<a name="NiktoScans"></a>
+
+**First time running Nikto:**
+
+dev@Group02:/var/www/nikto$ perl program/nikto.pl -host <URL>
+
+- Nikto v2.1.6
+
+---------------------------------------------------------------------------
+
++ Target IP:          <URL>
+
++ Target Hostname:    <URL>
+
++ Target Port:        80
+
++ Start Time:         2017-05-14 11:49:39 (GMT0)
+
+---------------------------------------------------------------------------
+
++ Server: Apache/2.4.18 (Ubuntu)
+
++ The anti-clickjacking X-Frame-Options header is not present.
+
++ The X-XSS-Protection header is not defined. This header can hint to the user agent to protect against some forms of XSS
+
++ The X-Content-Type-Options header is not set. This could allow the user agent to render the content of the site in a different fashion to the MIME type
+
++ Root page / redirects to: https://<URL>/
+
++ No CGI Directories found (use '-C all' to force check all possible dirs)
+
++ Apache/2.4.18 appears to be outdated (current is at least Apache/2.4.25). Apache 2.2.31 is also current for the 2.x branch.
+
++ Server leaks inodes via ETags, header found with file /icons/README, fields: 0x13f4 0x438c034968a80
+
++ OSVDB-3233: /icons/README: Apache default file found.
+
++ 7796 requests: 0 error(s) and 6 item(s) reported on remote host
+
++ End Time:           2017-05-14 11:49:57 (GMT0) (18 seconds)
+
+---------------------------------------------------------------------------
+
++ 1 host(s) tested
+
+**Nikto scan after full implementation:**
+
+root@Group02:/var/www/nikto# perl program/nikto.pl -h <URL>
+
+- Nikto v2.1.6
+
+---------------------------------------------------------------------------
+
++ Target IP:          <URL>
+
++ Target Hostname:    <URL>
+
++ Target Port:        80
+
++ Start Time:         2017-05-18 13:04:51 (GMT0)
+
+---------------------------------------------------------------------------
+
++ Server: Apache
+
++ The anti-clickjacking X-Frame-Options header is not present.
+
++ The X-XSS-Protection header is not defined. This header can hint to the user agent to protect against some forms of XSS
+
++ The X-Content-Type-Options header is not set. This could allow the user agent to render the content of the site in a different fashion to the MIME type
+
++ Root page / redirects to: https://<URL>/
+
++ No CGI Directories found (use '-C all' to force check all possible dirs)
+
++ 7796 requests: 0 error(s) and 3 item(s) reported on remote host
+
++ End Time:           2017-05-18 13:05:04 (GMT0) (13 seconds)
+
+---------------------------------------------------------------------------
+
++ 1 host(s) tested
