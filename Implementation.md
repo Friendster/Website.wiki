@@ -8,8 +8,31 @@ This chapter presents our implementation for the required features along with ex
 
 Our application login is the area susceptible to the full range of identified security risks. To properly secure it, we created a login model which sanitizes and validates user input fields. The LoginController fires these methods as shown in *5.1 Figure A* lines 23, 24. 
 Furthermore, the implementation of Google reCaptcha requires it’s own separate validation to be performed (line 26). Once email, password and reCaptcha have been validated, we verify the credentials against the database in line 30. Finally we allow the user to be redirected to their profile in line 34.
+```php
+    public function onLogin() {
+        global $session;
+        if (isset($_POST["login"]) && $_POST["token"] == $session->get(Session::TOKEN)) {
 
-![image alt text](image_0.png)
+            $this->model->setEmail($_POST["email"]);
+            $this->model->setPassword($_POST["password"]);
+
+            $is_user_valid = $this->model->validateEmail();
+            $is_pass_valid = $this->model->validatePassword();
+            $is_recaptcha_valid = $this->model->validateRecaptcha($_POST["g-recaptcha-response"]);
+
+            // If user input is ok so far then QUERY db
+            if ($is_user_valid && $is_pass_valid && $is_recaptcha_valid) {
+                $is_correct_credentials = $this->model->verifyLogin();
+
+                if ($is_correct_credentials) {
+                    $profile = $this->model->getProfile();
+                    $session->login($profile);
+                }
+            }
+
+        }
+    }
+```
 5.1 Figure A: LoginController.php
 
 ### reCaptcha 
