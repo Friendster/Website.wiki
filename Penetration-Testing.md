@@ -10,22 +10,24 @@ In this chapter we will talk about different attacks we performed including manu
 
 SQL Injection (SQLi) refers to an injection attack where an attacker can execute malicious SQL statements that control a web application’s database server. To perform penetration tests with SQLi, we tried to inject SQL statement to input parameters, this can include url and text boxes.
 
-An example of testing the penetration of our login is shown in *7.1 Figure A *where if this successfully executed would result in a SQL statement of:
+An example of testing the penetration of our login is shown in *Figure 1A* where if this successfully executed would result in a SQL statement of:
 
     SELECT * FROM users WHERE name='' or '1'='1' and password='' or '1'='1
 
 And would result in returning a list of all users and password. 
 Protecting against SQLi is done by using prepared statements of which more information can be found under [Implementation -> Prepared statements](https://github.com/Friendster/Website/wiki/Implementation).
 
-![image alt text](image_15.png)
+<img src="https://raw.githubusercontent.com/Friendster/Website/master/public/assets/img/wiki/image_15.png" width="400">
 
-7.1 Figure A: SQLi Attack On Login Form
+_Figure 1A: SQLi Attack On Login Form_
 
 ## XSS 
 
 Cross-site scripting (XSS) enables attackers to inject client-side scripts into web pages viewed by other users. The possibility of the attack can be verified inserting a simple script into a input parameter, like a url or a text box. *7.2 Figure A *shows a post with a script in it, but it remains unactivated due to using the method "htmlentities()", before echoing the contents of the post.
 
-![image alt text](image_16.png)7.2 Figure A: XSS Attempt On Post Page
+<img src="https://raw.githubusercontent.com/Friendster/Website/master/public/assets/img/wiki/image_16.png" width="700">
+
+_Figure 2A: XSS Attempt On Post Page_
 
 ## CSRF
 
@@ -33,9 +35,9 @@ Cross-Site Request Forgery (CSRF) is an attack that forces an end user to execut
 
 Below can be seen the body of a CSRF attack used with Postman:
 
-![image alt text](image_17.png)
+<img src="https://raw.githubusercontent.com/Friendster/Website/master/public/assets/img/wiki/image_17.png" width="700">
 
-7.3 Figure A: CSRF Attempt
+_Figure 3A: CSRF Attempt_
 
 Not only have we ourselves tried to penetrate our defense ourselves, we’ve also had another group try to unsuccessfully perform this attack as well. CSRF can be protected against by using unique IDs in forms. More information about unique IDs can be found under: [Implementation -> CSRF Tokens](https://github.com/Friendster/Website/wiki/)
 
