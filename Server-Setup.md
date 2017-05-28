@@ -4,7 +4,7 @@
 
 We have agreed to use a virtual device running Ubuntu 16.04 where we have set up an Apache2 server and configured it to run MySQL and PHPMyAdmin.
 
-To limit the possible attack venues from unused ports, we used Uncomplicated Firewall(UFW) to limit our open ports to only three. One of them is port 2222 for SSH and SFTP requests, which we need for connecting to the server with both Putty and FileZilla.  Port 443 is used for accessing our system through HTTPS. Finally, port 80 reroutes traffic to port 443, thus forcing the client useragent to use HTTPS instead of HTTP.
+To limit the possible attack venues from unused ports, we used Uncomplicated Firewall(UFW) to limit our open ports to only three. One of them is port {NewSSHPortNr} for SSH and SFTP requests, which we need for connecting to the server with both Putty and FileZilla.  Port 443 is used for accessing our system through HTTPS. Finally, port 80 reroutes traffic to port 443, thus forcing the client useragent to use HTTPS instead of HTTP.
 
 ### UFW Configurations tutorial
 
@@ -73,11 +73,11 @@ We first had to create a new sudo user instead of root:
 
 `usermod -aG sudo <username>`
 
-Then we modified the sshd configuration file by setting SSH to be on port 2222 and disabling root access with SSH:
+Then we modified the sshd configuration file by setting SSH to be on port {NewSSHPortNr} and disabling root access with SSH:
 
 `nano /etc/ssh/sshd_config`
 
-> Port 22 => 2222
+> Port 22 => {NewSSHPortNr}
 
 > PermitRootLogin no => PermitRootLogin yes
 
