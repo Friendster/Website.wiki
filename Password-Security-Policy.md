@@ -98,3 +98,4 @@ Password Construction Guidelines
 
 Date of Change Responsible Summary of Change
 
+Version: 1.0 - 01.05.2017.
